@@ -1,12 +1,16 @@
 [package]
-name = "librespot-audio"
-version = "0.8.0"
+name = "spotify-player-librespot-audio"
+version = "0.8.1"
 rust-version.workspace = true
 authors = ["Paul Lietar <paul@lietar.net>"]
 license.workspace = true
-description = "The audio fetching logic for librespot"
+description = "The audio fetching logic for librespot (fork maintained for spotify-player)"
 repository.workspace = true
+readme = "../README.md"
 edition.workspace = true
+
+[lib]
+name = "librespot_audio"
 
 [features]
 # Refer to the workspace Cargo.toml for the list of features
@@ -18,7 +22,7 @@ rustls-tls-native-roots = ["librespot-core/rustls-tls-native-roots"]
 rustls-tls-webpki-roots = ["librespot-core/rustls-tls-webpki-roots"]
 
 [dependencies]
-librespot-core = { version = "0.8.0", path = "../core", default-features = false }
+librespot-core = { package = "spotify-player-librespot-core", version = "0.8.1", path = "../core", default-features = false }
 
 aes = "0.8"
 bytes = "1"

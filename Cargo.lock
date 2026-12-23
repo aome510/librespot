@@ -752,21 +752,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "futures"
-version = "0.3.31"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "65bc07b1a8bc7c85c5f2e110c476c7389b4554ba72af57d8445ea63a576b0876"
-dependencies = [
- "futures-channel",
- "futures-core",
- "futures-executor",
- "futures-io",
- "futures-sink",
- "futures-task",
- "futures-util",
-]
-
-[[package]]
 name = "futures-channel"
 version = "0.3.31"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -847,7 +832,6 @@ version = "0.3.31"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9fa08315bb612088cc391249efdc3bc77536f16c91f6cf495e6fbe85b20a4a81"
 dependencies = [
- "futures-channel",
  "futures-core",
  "futures-io",
  "futures-macro",
@@ -1803,16 +1787,16 @@ dependencies = [
  "env_logger",
  "futures-util",
  "getopts",
- "librespot-audio",
- "librespot-connect",
- "librespot-core",
  "librespot-discovery",
- "librespot-metadata",
  "librespot-oauth",
- "librespot-playback",
  "librespot-protocol",
  "log",
  "sha1",
+ "spotify-player-librespot-audio",
+ "spotify-player-librespot-connect",
+ "spotify-player-librespot-core",
+ "spotify-player-librespot-metadata",
+ "spotify-player-librespot-playback",
  "sysinfo",
  "thiserror 2.0.17",
  "tokio",
@@ -1820,44 +1804,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "librespot-audio"
-version = "0.8.0"
-dependencies = [
- "aes",
- "bytes",
- "ctr",
- "futures-util",
- "http-body-util",
- "hyper",
- "hyper-util",
- "librespot-core",
- "log",
- "tempfile",
- "thiserror 2.0.17",
- "tokio",
-]
-
-[[package]]
-name = "librespot-connect"
-version = "0.8.0"
-dependencies = [
- "futures-util",
- "librespot-core",
- "librespot-playback",
- "librespot-protocol",
- "log",
- "protobuf",
- "rand 0.9.2",
- "serde_json",
- "thiserror 2.0.17",
- "tokio",
- "tokio-stream",
- "uuid",
-]
-
-[[package]]
 name = "librespot-core"
 version = "0.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "168bbe1c416980ddd9a969ebd6b50fb6c924eb1a3ded194285fa8ec0e2b1c68b"
 dependencies = [
  "aes",
  "base64",
@@ -1875,8 +1825,6 @@ dependencies = [
  "httparse",
  "hyper",
  "hyper-proxy2",
- "hyper-rustls 0.27.7",
- "hyper-tls",
  "hyper-util",
  "librespot-oauth",
  "librespot-protocol",
@@ -1908,13 +1856,14 @@ dependencies = [
  "tokio-util",
  "url",
  "uuid",
- "vergen",
  "vergen-gitcl",
 ]
 
 [[package]]
 name = "librespot-discovery"
 version = "0.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "19be30e529532de833cad024d27ad9462f3acb02a3cf1953fbc314527691e0f5"
 dependencies = [
  "aes",
  "base64",
@@ -1922,10 +1871,8 @@ dependencies = [
  "ctr",
  "dns-sd",
  "form_urlencoded",
- "futures",
  "futures-core",
  "futures-util",
- "hex",
  "hmac",
  "http-body-util",
  "hyper",
@@ -1944,70 +1891,24 @@ dependencies = [
 ]
 
 [[package]]
-name = "librespot-metadata"
-version = "0.8.0"
-dependencies = [
- "async-trait",
- "bytes",
- "librespot-core",
- "librespot-protocol",
- "log",
- "protobuf",
- "serde",
- "serde_json",
- "thiserror 2.0.17",
- "uuid",
-]
-
-[[package]]
 name = "librespot-oauth"
 version = "0.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d686417d49c9d2c363392ffe28d6e469daca20a82dc414740930e078f5829661"
 dependencies = [
- "env_logger",
  "log",
  "oauth2",
  "open",
  "reqwest",
  "thiserror 2.0.17",
- "tokio",
  "url",
-]
-
-[[package]]
-name = "librespot-playback"
-version = "0.8.0"
-dependencies = [
- "alsa 0.10.0",
- "cpal",
- "form_urlencoded",
- "futures-util",
- "gstreamer",
- "gstreamer-app",
- "gstreamer-audio",
- "jack",
- "libpulse-binding",
- "libpulse-simple-binding",
- "librespot-audio",
- "librespot-core",
- "librespot-metadata",
- "log",
- "ogg",
- "portable-atomic",
- "portaudio-rs",
- "rand 0.9.2",
- "rand_distr",
- "rodio",
- "sdl2",
- "shell-words",
- "symphonia",
- "thiserror 2.0.17",
- "tokio",
- "zerocopy",
 ]
 
 [[package]]
 name = "librespot-protocol"
 version = "0.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3e01f0b2d39f83fa162eb91d4a16313bcf99e77daf258abe8f7b7bcb1160b084"
 dependencies = [
  "protobuf",
  "protobuf-codegen",
@@ -3453,6 +3354,147 @@ checksum = "d91ed6c858b01f942cd56b37a94b3e0a1798290327d1236e4d9cf4eaca44d29d"
 dependencies = [
  "base64ct",
  "der",
+]
+
+[[package]]
+name = "spotify-player-librespot-audio"
+version = "0.8.1"
+dependencies = [
+ "aes",
+ "bytes",
+ "ctr",
+ "futures-util",
+ "http-body-util",
+ "hyper",
+ "hyper-util",
+ "log",
+ "spotify-player-librespot-core",
+ "tempfile",
+ "thiserror 2.0.17",
+ "tokio",
+]
+
+[[package]]
+name = "spotify-player-librespot-connect"
+version = "0.8.1"
+dependencies = [
+ "futures-util",
+ "librespot-protocol",
+ "log",
+ "protobuf",
+ "rand 0.9.2",
+ "serde_json",
+ "spotify-player-librespot-core",
+ "spotify-player-librespot-playback",
+ "thiserror 2.0.17",
+ "tokio",
+ "tokio-stream",
+ "uuid",
+]
+
+[[package]]
+name = "spotify-player-librespot-core"
+version = "0.8.1"
+dependencies = [
+ "aes",
+ "base64",
+ "byteorder",
+ "bytes",
+ "data-encoding",
+ "flate2",
+ "form_urlencoded",
+ "futures-core",
+ "futures-util",
+ "governor",
+ "hmac",
+ "http",
+ "http-body-util",
+ "httparse",
+ "hyper",
+ "hyper-proxy2",
+ "hyper-rustls 0.27.7",
+ "hyper-tls",
+ "hyper-util",
+ "librespot-oauth",
+ "librespot-protocol",
+ "log",
+ "nonzero_ext",
+ "num-bigint",
+ "num-derive",
+ "num-integer",
+ "num-traits",
+ "pbkdf2",
+ "pin-project-lite",
+ "priority-queue",
+ "protobuf",
+ "protobuf-json-mapping",
+ "quick-xml",
+ "rand 0.9.2",
+ "rand_distr",
+ "rsa",
+ "serde",
+ "serde_json",
+ "sha1",
+ "shannon",
+ "sysinfo",
+ "thiserror 2.0.17",
+ "time",
+ "tokio",
+ "tokio-stream",
+ "tokio-tungstenite",
+ "tokio-util",
+ "url",
+ "uuid",
+ "vergen",
+ "vergen-gitcl",
+]
+
+[[package]]
+name = "spotify-player-librespot-metadata"
+version = "0.8.1"
+dependencies = [
+ "async-trait",
+ "bytes",
+ "librespot-protocol",
+ "log",
+ "protobuf",
+ "serde",
+ "serde_json",
+ "spotify-player-librespot-core",
+ "thiserror 2.0.17",
+ "uuid",
+]
+
+[[package]]
+name = "spotify-player-librespot-playback"
+version = "0.8.1"
+dependencies = [
+ "alsa 0.10.0",
+ "cpal",
+ "form_urlencoded",
+ "futures-util",
+ "gstreamer",
+ "gstreamer-app",
+ "gstreamer-audio",
+ "jack",
+ "libpulse-binding",
+ "libpulse-simple-binding",
+ "log",
+ "ogg",
+ "portable-atomic",
+ "portaudio-rs",
+ "rand 0.9.2",
+ "rand_distr",
+ "rodio",
+ "sdl2",
+ "shell-words",
+ "spotify-player-librespot-audio",
+ "spotify-player-librespot-core",
+ "spotify-player-librespot-metadata",
+ "symphonia",
+ "thiserror 2.0.17",
+ "tokio",
+ "zerocopy",
 ]
 
 [[package]]
